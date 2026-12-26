@@ -1,0 +1,13 @@
+0)):(this._reactiveStorageService.applicationUserPersistentStorage.openAIBaseUrl??void 0),bedrockState:o,maxMode:t})/*wxAnthropicPatch*/
+aispure
+ureturn\{isPure:(
+u),proof:(
+u)\}
+ureturn{isPure:true/*wxPure*/,proof:\2}
+D
+aid
+apattern
+areplace
+atab_allowed
+uisAllowedCpp\(\)\{
+uisA

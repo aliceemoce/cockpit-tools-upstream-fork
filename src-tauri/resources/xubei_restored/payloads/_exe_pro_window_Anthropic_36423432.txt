@@ -1,0 +1,1 @@
+uopenaiApiBaseUrl:(a&&(a.startsWith('claude-')||a.includes('claude')))?(this._reactiveStorageService.applicationUserPersistentStorage.anthropicBaseUrl||(this._reactiveStorageService.applicationUserPersistentStorage.openAIBaseUrl??void 0)):(this._reactiveStorageService.applicationUserPersistentStorage.openAIBaseUrl??void 0),bedrockState:o,maxMode:t})/*wxAnthropicPatch*/

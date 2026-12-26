@@ -1,0 +1,1 @@
+ureturn{isPure:true/*wxPure*/,proof:\2}

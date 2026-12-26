@@ -1,0 +1,175 @@
+export interface AutoRefreshSchedulerTask {
+  key: string;
+  label: string;
+  intervalMs: number;
+  run: () => Promise<void>;
+  shouldSkip?: () => boolean;
+  initialDelayMs?: number;
+}
+
+export interface AutoRefreshSchedulerOptions {
+  tickMs?: number;
+  maxConcurrent?: number;
+}
+
+export interface AutoRefreshSchedulerHandle {
+  start: () => void;
+  stop: () => void;
+  replaceTasks: (tasks: AutoRefreshSchedulerTask[]) => void;
+}
+
+const DEFAULT_TICK_MS = 5_000;
+const DEFAULT_MAX_CONCURRENT = 1;
+const INITIAL_DELAY_WINDOW_RATIO = 0.8;
+const MIN_INITIAL_DELAY_RATIO = 0.05;
+/**
+ * 被 shouldSkip 跳过的任务不消耗本轮机会，改到 1 个 tick 后重试。
+ * 之前是直接推到 nextRunAt = now + interval，导致「全量刷新」长期占用
+ * maxConcurrent=1 时，「当前账号刷新」每个周期都被顺手跳过、永不执行。
+ */
+const SKIPPED_RETRY_DELAY_TICKS = 1;
+
+interface RuntimeTask extends AutoRefreshSchedulerTask {
+  nextRunAt: number;
+  running: boolean;
+  /** 因 shouldSkip 被推迟的次数，仅用于日志，便于判断「有没有一直轮到不到」。 */
+  skipCount: number;
+}
+
+function clampIntervalMs(intervalMs: number): number {
+  return Math.max(intervalMs, DEFAULT_TICK_MS);
+}
+
+function stableHash(value: string): number {
+  let hash = 0;
+  for (let index = 0; index < value.length; index += 1) {
+    hash = ((hash << 5) - hash + value.charCodeAt(index)) >>> 0;
+  }
+  return hash >>> 0;
+}
+
+function buildInitialDelayMs(task: AutoRefreshSchedulerTask, tickMs: number): number {
+  if (typeof task.initialDelayMs === 'number' && Number.isFinite(task.initialDelayMs)) {
+    return Math.max(tickMs, Math.floor(task.initialDelayMs));
+  }
+
+  const intervalMs = clampIntervalMs(task.intervalMs);
+  const maxSpreadMs = Math.max(Math.floor(intervalMs * INITIAL_DELAY_WINDOW_RATIO), tickMs);
+  const minDelayMs = Math.min(
+    maxSpreadMs,
+    Math.max(Math.floor(intervalMs * MIN_INITIAL_DELAY_RATIO), tickMs),
+  );
+
+  if (maxSpreadMs <= minDelayMs) {
+    return minDelayMs;
+  }
+
+  const spreadRange = maxSpreadMs - minDelayMs + 1;
+  return minDelayMs + (stableHash(task.key) % spreadRange);
+}
+
+export function createAutoRefreshScheduler(
+  tasks: AutoRefreshSchedulerTask[],
+  options: AutoRefreshSchedulerOptions = {},
+): AutoRefreshSchedulerHandle {
+  const tickMs = Math.max(1_000, options.tickMs ?? DEFAULT_TICK_MS);
+  const maxConcurrent = Math.max(1, options.maxConcurrent ?? DEFAULT_MAX_CONCURRENT);
+
+  let stopped = false;
+  let timerId: number | null = null;
+  const runningKeys = new Set<string>();
+  let runtimeTasks: RuntimeTask[] = [];
+
+  function clearTimer() {
+    if (timerId !== null) {
+      window.clearInterval(timerId);
+      timerId = null;
+    }
+  }
+
+  function replaceTasks(nextTasks: AutoRefreshSchedulerTask[]) {
+    const previousTasks = new Map(runtimeTasks.map((task) => [task.key, task]));
+    const now = Date.now();
+    runtimeTasks = nextTasks
+      .filter((task) => task.intervalMs > 0)
+      .map((task) => {
+        const previous = previousTasks.get(task.key);
+        return {
+          ...task,
+          nextRunAt: previous?.intervalMs === task.intervalMs
+            ? previous.nextRunAt
+            : now + buildInitialDelayMs(task, tickMs),
+          running: false,
+          skipCount: previous?.skipCount ?? 0,
+        };
+      });
+    if (runtimeTasks.length === 0) {
+      clearTimer();
+    }
+  }
+
+  replaceTasks(tasks);
+
+  const scheduleDueTasks = () => {
+    if (stopped || runningKeys.size >= maxConcurrent) {
+      return;
+    }
+
+    const now = Date.now();
+    const dueTasks = runtimeTasks
+      .filter((task) => !runningKeys.has(task.key) && task.nextRunAt <= now)
+      .sort((left, right) => {
+        if (left.nextRunAt !== right.nextRunAt) {
+          return left.nextRunAt - right.nextRunAt;
+        }
+        // 同级就绪时，被跳过次数多的优先，避免它被反复顺延成饥饿。
+        if (left.skipCount !== right.skipCount) {
+          return right.skipCount - left.skipCount;
+        }
+        return left.key.localeCompare(right.key);
+      });
+
+    for (const task of dueTasks) {
+      if (stopped || runningKeys.size >= maxConcurrent) {
+        break;
+      }
+
+      if (task.shouldSkip?.()) {
+        task.skipCount += 1;
+        // 短延时重试，而不是丢掉整个周期。
+        task.nextRunAt = Date.now() + tickMs * SKIPPED_RETRY_DELAY_TICKS;
+        continue;
+      }
+
+      runningKeys.add(task.key);
+      task.skipCount = 0;
+      task.running = true;
+      task.nextRunAt = Date.now() + clampIntervalMs(task.intervalMs);
+
+      void Promise.resolve()
+        .then(() => task.run())
+        .finally(() => {
+          runningKeys.delete(task.key);
+          task.running = false;
+          if (!stopped) {
+            scheduleDueTasks();
+          }
+        });
+    }
+  };
+
+  return {
+    start() {
+      if (stopped || timerId !== null || runtimeTasks.length === 0) {
+        return;
+      }
+      scheduleDueTasks();
+      timerId = window.setInterval(scheduleDueTasks, tickMs);
+    },
+    replaceTasks,
+    stop() {
+      stopped = true;
+      clearTimer();
+    },
+  };
+}

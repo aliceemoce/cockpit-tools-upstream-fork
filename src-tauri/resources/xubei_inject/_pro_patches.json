@@ -1,0 +1,64 @@
+{
+  "source": "CursorXuBei-v14.3.5.exe string table 2026-09-08",
+  "note": "Recovered from Nuitka onefile literals; wire into cursor_injector.inject(pro=True)",
+  "workbench": {
+    "insert_blocks": [
+      {
+        "id": "i3_membership",
+        "file": "i3_membership.js",
+        "marker_start": "/*i3s*/",
+        "marker_end": "/*i3e*/",
+        "after_marker": "/*i2e*/"
+      }
+    ],
+    "literal_replaces": [
+      {
+        "id": "anthropic",
+        "search": "openaiApiBaseUrl:this._reactiveStorageService.applicationUserPersistentStorage.openAIBaseUrl??void 0,bedrockState:o,maxMode:t})",
+        "replace": "openaiApiBaseUrl:(a&&(a.startsWith('claude-')||a.includes('claude')))?(this._reactiveStorageService.applicationUserPersistentStorage.anthropicBaseUrl||(this._reactiveStorageService.applicationUserPersistentStorage.openAIBaseUrl??void 0)):(this._reactiveStorageService.applicationUserPersistentStorage.openAIBaseUrl??void 0),bedrockState:o,maxMode:t})/*wxAnthropicPatch*/",
+        "marker": "/*wxAnthropicPatch*/"
+      }
+    ],
+    "regex_replaces": [
+      {
+        "id": "ispure",
+        "pattern": "return\\{isPure:([^,]+),proof:([^}]+)\\}",
+        "replace": "return{isPure:true/*wxPure*/,proof:\\2}",
+        "marker": "/*wxPure*/"
+      },
+      {
+        "id": "tab_allowed",
+        "pattern": "isAllowedCpp\\(\\)\\{",
+        "replace": "isAllowedCpp(){return true;/*wxTab*/",
+        "marker": "/*wxTab*/"
+      }
+    ]
+  },
+  "exthost": {
+    "regex_replaces": [
+      {
+        "id": "ext_verify",
+        "pattern": "if\\(!([^)]+)\\.valid\\)throw this\\._logService\\.error\\([^)]+\\),this\\._logService\\.flush\\(\\),new Error\\([^)]+\\)",
+        "replace": "if(!\\1.valid){this._logService.warn(\"Extension verification bypassed\");/*wxExtV*/}",
+        "marker": "/*wxExtV*/"
+      }
+    ],
+    "insert_blocks": [
+      {
+        "id": "wx_fetch_intercept",
+        "file": "i_pro_exthost_wx.js",
+        "marker_start": "/*wxFetchIntercept*/",
+        "marker_end": "/*wxFetchInterceptEnd*/",
+        "note": "Full ExtHost _wx* fetch/http hook from 14.3.5 exe; wraps/upgrades Basic wxEh body"
+      }
+    ]
+  },
+  "still_missing_from_exe_hunt": [],
+  "domain_relay_conclusion": {
+    "hardcoded_agent_domain_to_relay_pair": false,
+    "found": true,
+    "mechanism": "ExtHost _wxCU/_wxSR/_wxBR + %APPDATA%/Cursor/wx_eh_map.json mappings; not a discrete host string pair in JS",
+    "evidence": "decompiled/_pro_domain_hunt_result_20260908.json",
+    "payload": "payloads/i_pro_exthost_wx.js"
+  }
+}

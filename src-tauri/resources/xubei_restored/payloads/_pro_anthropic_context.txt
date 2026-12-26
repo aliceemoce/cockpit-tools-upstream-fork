@@ -1,0 +1,7 @@
+a-zA-Z0-9_$]*
+a_V
+uopenaiApiBaseUrl:this._reactiveStorageService.applicationUserPersistentStorage.openAIBaseUrl??void 0,bedrockState:o,maxMode:t})
+uopenaiApiBaseUrl:(a&&(a.startsWith('claude-')||a.includes('claude')))?(this._reactiveStorageService.applicationUserPersistentStorage.anthropicBaseUrl||(this._reactiveStorageService.applicationUserPersistentStorage.openAIBaseUrl??void 0)):(this._reactiveStorageService.applicationUserPersistentStorage.openAIBaseUrl??void 0),bedrockState:o,maxMode:t})/*wxAnthropicPatch*/
+aispure
+ureturn\{isPure:(
+u),pr

@@ -1,0 +1,1 @@
+header.set("x-cursor-checksum",(function(_e,_t,_b){try{if(typeof window!=="undefined"&&window.store){var _m=window.store.get("telemetry.machineId",-1);var _k=window.store.get("telemetry.macMachineId",-1);if(_m)_e=_m;if(_k)_t=_k;}}catch(_csx){}return _t===void 0?`${_b}${_e}`:`${_b}${_e}/${_t}`;})(e,t,q))

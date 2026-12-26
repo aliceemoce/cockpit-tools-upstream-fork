@@ -1,0 +1,269 @@
+/* Nirvana / 无忧控制台 — 复用 Cockpit accounts 页视觉变量，去掉独立紫系壳 */
+
+.nirvana-console.ghcp-accounts-page {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px 14px 16px;
+  color: var(--text-primary);
+  background: var(--bg-primary);
+}
+
+.nirvana-console .nirvana-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.nirvana-console .nirvana-brand-mark {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 18px;
+  letter-spacing: -0.3px;
+  color: var(--text-primary);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+}
+
+.nirvana-console .nirvana-brand h2 {
+  margin: 12px 0 0;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.nirvana-console .nirvana-brand .nirvana-sub {
+  margin: 4px 0 0;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary);
+}
+
+.nirvana-console .nirvana-status-note {
+  margin: 8px 0 0;
+  max-width: 560px;
+  text-align: center;
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.nirvana-console .nirvana-status-note.ok { color: #047857; }
+.nirvana-console .nirvana-status-note.warn { color: #b45309; }
+
+.nirvana-console .nirvana-home-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 10px;
+  max-width: 880px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.nirvana-console .nirvana-home-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  padding: 12px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  border: 1px solid var(--border-color);
+  background: var(--bg-primary);
+  color: inherit;
+}
+
+.nirvana-console .nirvana-home-card:hover {
+  background: var(--bg-secondary);
+}
+
+.nirvana-console .nirvana-home-card-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  flex-shrink: 0;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+
+.nirvana-console .nirvana-home-card-title {
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.nirvana-console .nirvana-chip {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-color);
+}
+
+.nirvana-console .nirvana-chip.ok {
+  background: #dcfce7;
+  color: #166534;
+  border-color: transparent;
+}
+
+.nirvana-console .nirvana-chip.info {
+  background: #e0f2fe;
+  color: #0369a1;
+  border-color: transparent;
+}
+
+.nirvana-console .nirvana-panel {
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  background: var(--bg-primary);
+  padding: 12px;
+}
+
+.nirvana-console .nirvana-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.nirvana-console .nirvana-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.nirvana-console .nirvana-btn.primary {
+  background: var(--text-primary);
+  color: var(--bg-primary);
+  border-color: transparent;
+}
+
+.nirvana-console .nirvana-btn.success {
+  background: #059669;
+  color: #fff;
+  border-color: transparent;
+}
+
+.nirvana-console .nirvana-btn.danger {
+  background: transparent;
+  color: #dc2626;
+  border-color: #fecaca;
+}
+
+.nirvana-console .nirvana-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.nirvana-console .nirvana-product-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.nirvana-console .nirvana-product-head h3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.nirvana-console .nirvana-chip.info {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+}
+
+.nirvana-console .nirvana-proxy-panel {
+  text-align: center;
+  padding: 28px 16px;
+}
+
+.nirvana-console .nirvana-proxy-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  margin: 0 auto 12px;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+}
+
+.nirvana-console .nirvana-proxy-title {
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.nirvana-console .nirvana-proxy-desc {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin: 8px auto 12px;
+  max-width: 560px;
+  line-height: 1.5;
+}
+
+.nirvana-console .nirvana-proxy-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.nirvana-console .nirvana-product-layout {
+  display: grid;
+  grid-template-columns: minmax(240px, 320px) 1fr;
+  gap: 12px;
+  min-height: 0;
+  flex: 1;
+}
+
+@media (max-width: 900px) {
+  .nirvana-console .nirvana-product-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.nirvana-console .nirvana-account-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 520px;
+  overflow: auto;
+}
+
+.nirvana-console .nirvana-account-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background: var(--bg-secondary);
+}
+
+.nirvana-console .nirvana-muted {
+  color: var(--text-secondary);
+  font-size: 12px;
+}
