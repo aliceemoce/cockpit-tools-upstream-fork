@@ -52,14 +52,15 @@ jobs:
       - name: Gate 3 npm run build
         run: npm run build
 
-      - name: Gate 4 tauri build (exe, no installer bundle)
+      - name: Gate 4 cargo build release exe (embedded frontend)
         env:
           CARGO_BUILD_JOBS: '4'
           CARGO_PROFILE_RELEASE_CODEGEN_UNITS: '16'
           CARGO_PROFILE_RELEASE_LTO: 'off'
           CARGO_PROFILE_RELEASE_DEBUG: '0'
+          CARGO_PROFILE_RELEASE_DEBUG_ASSERTIONS: 'false'
           RUSTFLAGS: '-C opt-level=0'
-        run: npm run tauri build -- --no-bundle
+        run: cargo build --release --features tauri/custom-protocol --bin cockpit-tools --manifest-path src-tauri/Cargo.toml
 
       - name: Upload exe artifact
         uses: actions/upload-artifact@v4
